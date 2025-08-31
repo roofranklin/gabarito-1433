@@ -23,23 +23,23 @@ const pedido1 = new Pedido(101, new Date(), cliente1);
 const pedido2 = new Pedido(102, new Date(), cliente2);
 
 // Associando itens aos pedidos
-pedido1.itens.push(item1);
-pedido1.itens.push(item2);
-pedido2.itens.push(item3);
-pedido2.itens.push(item4);
+pedido1.adicionarItem(item1);
+pedido1.adicionarItem(item2);
+pedido2.adicionarItem(item3);
+pedido2.adicionarItem(item4);
 
 // Associando pedidos aos clientes
 cliente1.pedidos.push(pedido1);
 cliente2.pedidos.push(pedido2);
 
 console.log("\n--- Pedidos Realizados ---");
-console.log(`Total do pedido 1 (inicial): R$ ${pedido1.total.toFixed(2)}`);
-// pedido1.total = 100; // ERRO: 'total' é apenas leitura (graças ao getter e private setter implícito)
+console.log(`Total do pedido 1: R$ ${pedido1.total.toFixed(2)}`);
+// pedido1.total = 100; // ERRO: 'total' é apenas leitura (graças ao getter sem setter)
 
 console.log("\n--- Verificando Conexões ---");
 console.log("Cliente 1 com pedidos:");
 console.log(cliente1);
-console.log("\nPedido 1 com cliente e itens:");
-console.log(pedido1);
+console.log("\nResumo do Pedido 1:");
+console.log(pedido1.obterResumo());
 
 console.log("\n--- Sistema Finalizado ---");
