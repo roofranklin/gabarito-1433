@@ -1,4 +1,5 @@
 import { Tarefa } from './Tarefa';
+import { TarefaComDataLimite } from './TarefaComDataLimite';
 
 export class ListaDeTarefas {
     private tarefas: Tarefa[] = [];
@@ -10,13 +11,31 @@ export class ListaDeTarefas {
         console.log(`Tarefa "${descricao}" adicionada com sucesso!`);
     }
 
+    public adicionarTarefaComDataLimite(descricao: string, dataLimite: Date): void {
+        const novaTarefa = new TarefaComDataLimite(this.proximoId++, descricao, dataLimite);
+        this.tarefas.push(novaTarefa);
+        console.log(`Tarefa com data limite "${descricao}" adicionada com sucesso!`);
+    }
+
     public listarTarefas(): void {
         console.log("\n--- Lista de Tarefas ---");
         this.tarefas.forEach(tarefa => {
             const status = tarefa.concluida ? "[X]" : "[ ]";
-            console.log(`${status} ${tarefa.id} - ${tarefa.descricao}`);
+            let linha = `${status} ${tarefa.id} - ${tarefa.descricao}`;
+            if (tarefa instanceof TarefaComDataLimite) {
+                const dataFormatada = this.formatarData(tarefa.dataLimite);
+                linha += ` (Entregar até: ${dataFormatada})`;
+            }
+            console.log(linha);
         });
         console.log("----------------------\n");
+    }
+
+    private formatarData(data: Date): string {
+        const dia = data.getDate().toString().padStart(2, '0');
+        const mes = (data.getMonth() + 1).toString().padStart(2, '0');
+        const ano = data.getFullYear();
+        return `${dia}/${mes}/${ano}`;
     }
 
     public marcarTarefaComoConcluida(id: number): void {
@@ -31,5 +50,19 @@ export class ListaDeTarefas {
 
     private encontrarTarefaPorId(id: number): Tarefa | undefined {
         return this.tarefas.find(tarefa => tarefa.id === id);
+    }
+
+    private encontrarIndicePorId(id: number): number {
+        return this.tarefas.findIndex(tarefa => tarefa.id === id);
+    }
+
+    public removerTarefa(id: number): void {
+        const indice = this.encontrarIndicePorId(id);
+        if (indice !== -1) {
+            const tarefaRemovida = this.tarefas.splice(indice, 1)[0]!;
+            console.log(`Tarefa "${tarefaRemovida.descricao}" removida com sucesso!`);
+        } else {
+            console.log("Erro: Tarefa não encontrada.");
+        }
     }
 }
