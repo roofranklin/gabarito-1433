@@ -40,4 +40,15 @@ export class ItemPedido {
     public calcularSubtotal(): number {
         return this._valorUnitario * this._quantidade;
     }
+    public toJSON() {
+        return {
+            nomeProduto: this.nomeProduto,
+            valorUnitario: this._valorUnitario,
+            quantidade: this._quantidade
+        };
+    }
+
+    public static fromData(data: any): ItemPedido {
+        return new ItemPedido(data.nomeProduto, data.valorUnitario, data.quantidade);
+    }
 }
