@@ -29,8 +29,8 @@ pedido2.adicionarItem(item3);
 pedido2.adicionarItem(item4);
 
 // Associando pedidos aos clientes
-cliente1.pedidos.push(pedido1);
-cliente2.pedidos.push(pedido2);
+cliente1.adicionarPedido(pedido1);
+cliente2.adicionarPedido(pedido2);
 
 console.log("\n--- Pedidos Realizados ---");
 console.log(`Total do pedido 1: R$ ${pedido1.total.toFixed(2)}`);
@@ -41,5 +41,16 @@ console.log("Cliente 1 com pedidos:");
 console.log(cliente1);
 console.log("\nResumo do Pedido 1:");
 console.log(pedido1.obterResumo());
+
+console.log("\n--- Testando Novas Funcionalidades ---");
+console.log(`Total gasto por ${cliente1.nome}: R$ ${cliente1.calcularTotalGasto().toFixed(2)}`);
+
+console.log(`\nStatus inicial do pedido 1: ${pedido1.status}`);
+pedido1.pagar();
+console.log(`Status após pagar: ${pedido1.status}`);
+pedido1.enviar();
+console.log(`Status após enviar: ${pedido1.status}`);
+pedido1.entregar();
+console.log(`Status após entregar: ${pedido1.status}`);
 
 console.log("\n--- Sistema Finalizado ---");
