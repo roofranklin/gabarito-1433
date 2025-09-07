@@ -64,4 +64,17 @@ console.log(`Status após enviar: ${pedido1.status}`);
 pedido1.entregar();
 console.log(`Status após entregar: ${pedido1.status}`);
 
+console.log("\n--- Testando Validações do Cliente ---");
+console.log("Tentando criar cliente com nome inválido...");
+const clienteInvalido1 = new Cliente(3, "A", "ana@email.com");
+
+console.log("\nTentando criar cliente com email inválido...");
+const clienteInvalido2 = new Cliente(4, "Beatriz", "beatrizemail.com");
+
+console.log("\nTentando alterar para um nome inválido...");
+const clienteValido = new Cliente(5, "Eduardo", "edu@email.com");
+console.log(`Nome original: ${clienteValido.nome}`);
+clienteValido.nome = "E";
+console.log(`Nome após tentativa de alteração: ${clienteValido.nome}`);
+
 console.log("\n--- Sistema Finalizado ---");
