@@ -42,6 +42,17 @@ console.log(cliente1);
 console.log("\nResumo do Pedido 1:");
 console.log(pedido1.obterResumo());
 
+console.log("\n--- Testando Validações do ItemPedido ---");
+console.log("Tentando criar item com valor negativo...");
+const itemInvalido1 = new ItemPedido("Produto Ruim", -100, 1);
+console.log(itemInvalido1); // Veremos a mensagem de erro e o valor não será atribuído
+
+console.log("\nTentando atribuir quantidade negativa a um item existente...");
+console.log(`Quantidade original do item2: ${item2.quantidade}`);
+item2.quantidade = -5; // Deve mostrar a mensagem de erro
+console.log(`Quantidade do item2 após tentativa de alteração: ${item2.quantidade}`);
+
+
 console.log("\n--- Testando Novas Funcionalidades ---");
 console.log(`Total gasto por ${cliente1.nome}: R$ ${cliente1.calcularTotalGasto().toFixed(2)}`);
 
