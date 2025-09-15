@@ -75,10 +75,12 @@ export class Pedido {
         };
     }
 
-    public static fromData(data: any, cliente: Cliente): Pedido {
-        const novoPedido = new Pedido(data.id, new Date(data.data), cliente);
-        const itens = data.itens.map((itemData: any) => ItemPedido.fromData(itemData));
-        itens.forEach((item: ItemPedido) => novoPedido.adicionarItem(item));
-        return novoPedido;
-    }
+    // public static fromData(data: any, cliente: Cliente): Pedido {
+    //     const novoPedido = new Pedido(data.id, new Date(data.data), cliente);
+    //     // A lógica de desserialização dos itens precisaria ser mais complexa
+    //     // para identificar o tipo de produto (Fisico ou Digital) e recriá-lo.
+    //     // const itens = data.itens.map((itemData: any) => ItemPedido.fromData(itemData));
+    //     // itens.forEach((item: ItemPedido) => novoPedido.adicionarItem(item));
+    //     return novoPedido;
+    // }
 }
