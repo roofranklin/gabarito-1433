@@ -4,6 +4,7 @@ import { ProdutoFisico } from './ProdutoFisico';
 import { ProdutoDigital } from './ProdutoDigital';
 import { ClientePessoaFisica } from './ClientePessoaFisica';
 import { ClientePessoaJuridica } from './ClientePessoaJuridica';
+import { Produto } from './Produto';
 
 console.log("--- Iniciando Sistema de E-commerce ---");
 
@@ -43,5 +44,18 @@ console.log(`CNPJ do Cliente PJ: ${clientePJ.cnpj}`);         // Atributo da cla
 console.log("\n--- Pedidos Realizados ---");
 console.log(`Total gasto por ${clientePF.nome}: R$ ${clientePF.calcularTotalGasto().toFixed(2)}`);
 console.log(`Total gasto por ${clientePJ.razaoSocial}: R$ ${clientePJ.calcularTotalGasto().toFixed(2)}`);
+
+console.log("\n--- Testando Polimorfismo ---");
+const produtoFisico1 = new ProdutoFisico(3, "Cadeira Gamer", 1200, "Cadeira ergonômica para jogos", 15000);
+const produtoDigital1 = new ProdutoDigital(4, "Licença Photoshop", 150, "Licença de 1 ano para Adobe Photoshop", "http://link.photoshop.com");
+
+const meusProdutos: Produto[] = [produtoFisico1, produtoDigital1, livro, ebook];
+
+meusProdutos.forEach(p => {
+    console.log(p.getDescricaoCompleta());
+    // O código aqui não sabe nem se importa com o tipo exato de 'p'.
+    // Ele apenas confia que 'p' sabe como se descrever.
+});
+
 
 console.log("\n--- Sistema Finalizado ---");
