@@ -1,32 +1,21 @@
-export class ItemPedido {
-    private _valorUnitario: number;
-    private _quantidade: number;
+import { Produto } from "./Produto";
 
+export class ItemPedido {
     constructor(
-        public nomeProduto: string,
-        valor: number,
-        qtd: number
-    ) {
-        this._valorUnitario = 0; // Inicializa com valor seguro
-        this._quantidade = 0;   // Inicializa com valor seguro
-        this.valorUnitario = valor; // Usa o SETTER
-        this.quantidade = qtd;      // Usa o SETTER
-    }
+        private _produto: Produto,
+        private _quantidade: number
+    ) {}
 
     public get valorUnitario(): number {
-        return this._valorUnitario;
+        return this._produto.preco;
+    }
+
+    public get nomeProduto(): string {
+        return this._produto.nome;
     }
 
     public get quantidade(): number {
         return this._quantidade;
-    }
-
-    public set valorUnitario(novoValor: number) {
-        if (novoValor > 0) {
-            this._valorUnitario = novoValor;
-        } else {
-            console.log("O valor unitário deve ser positivo.");
-        }
     }
 
     public set quantidade(novaQuantidade: number) {
@@ -38,17 +27,13 @@ export class ItemPedido {
     }
 
     public calcularSubtotal(): number {
-        return this._valorUnitario * this._quantidade;
-    }
-    public toJSON() {
-        return {
-            nomeProduto: this.nomeProduto,
-            valorUnitario: this._valorUnitario,
-            quantidade: this._quantidade
-        };
+        return this.valorUnitario * this._quantidade;
     }
 
-    public static fromData(data: any): ItemPedido {
-        return new ItemPedido(data.nomeProduto, data.valorUnitario, data.quantidade);
+    public toJSON() {
+        return {
+            produto: this._produto.toJSON(),
+            quantidade: this._quantidade
+        };
     }
 }
