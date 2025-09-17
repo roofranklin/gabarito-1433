@@ -5,6 +5,7 @@ import { ProdutoDigital } from './ProdutoDigital';
 import { ClientePessoaFisica } from './ClientePessoaFisica';
 import { ClientePessoaJuridica } from './ClientePessoaJuridica';
 import { Produto } from './Produto';
+import { ClienteBase } from './ClienteBase';
 
 console.log("--- Iniciando Sistema de E-commerce ---");
 
@@ -55,6 +56,14 @@ meusProdutos.forEach(p => {
     console.log(p.getDescricaoCompleta());
     // O código aqui não sabe nem se importa com o tipo exato de 'p'.
     // Ele apenas confia que 'p' sabe como se descrever.
+});
+
+
+console.log("\n--- Testando Polimorfismo com Clientes ---");
+const clientes: ClienteBase[] = [clientePF, clientePJ];
+
+clientes.forEach(cliente => {
+    cliente.exibirInfo();
 });
 
 
