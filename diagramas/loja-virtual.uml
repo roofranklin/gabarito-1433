@@ -1,0 +1,60 @@
+@startuml
+
+class Cliente {
+  - int id
+  - String nome
+  - String email
+  - String cpf
+  + autenticar() : boolean
+}
+
+class Endereco {
+  - String logradouro
+  - String numero
+  - String bairro
+  - String cidade
+  - String cep
+}
+
+class Pedido {
+  - int id
+  - DateTime data
+  - String status
+  - Number valorTotal
+  + calcularTotal() : void
+}
+
+class Pagamento {
+  - String metodo
+  - String status
+  - DateTime dataPagamento
+  + processarPagamento() : boolean
+}
+
+class ItemPedido {
+  - int quantidade
+  - Number precoUnitario
+  + calcularSubtotal() : double
+}
+
+class Produto {
+  - int id
+  - String nome
+  - Number preco
+  - int estoque
+}
+
+class Categoria {
+  - int id
+  - String nome
+}
+
+'' Relacionamentos e Multiplicidade
+Cliente "1" *-- "1..*" Endereco : possui
+Cliente "1" -- "0..*" Pedido : realiza
+Pedido "1" *-- "1..*" ItemPedido : composição
+Pedido "1" -- "1" Pagamento : vinculado a
+ItemPedido "*" -- "1" Produto : referencia
+Produto "*" -- "1" Categoria : pertence a
+
+@enduml
